@@ -115,6 +115,16 @@ func _burst(origin: Vector2, icon: int) -> void:
 		tween.chain().tween_callback(particle.queue_free)
 
 
+func _input(event: InputEvent) -> void:
+	if not event is InputEventKey:
+		return
+	if event.physical_keycode != KEY_SPACE and event.keycode != KEY_SPACE:
+		return
+	# Keep the jump key from activating the focused pause controls.
+	if state == State.PAUSED or (state == State.PLAYING and pause_button.has_focus()):
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event.is_action_pressed(&"pause") or event.is_echo():
 		return
