@@ -23,6 +23,7 @@ var lives := Game.LIVES_PER_LEVEL
 var state := State.PLAYING
 var overlay: Control
 var focus_before_pause: Control
+var hud_focus_before_overlay := Control.FOCUS_BEHAVIOR_INHERITED
 @onready var player = $Nina
 @onready var goal = $Michi
 @onready var hud: Control = $HUD/Interfaz
@@ -141,21 +142,22 @@ func _pause() -> void:
 	state = State.PAUSED
 	focus_before_pause = get_viewport().gui_get_focus_owner()
 	overlay = PAUSE_SCREEN.instantiate()
-	overlay.theme = hud.theme
 	var title: Label = overlay.get_node("Tarjeta/Nivel")
 	var resume: Button = overlay.get_node("Tarjeta/Continuar")
 	title.text = title.text.replace("{nivel}", nombre_nivel)
 	resume.pressed.connect(_resume)
 	overlay.get_node("Tarjeta/Reiniciar").pressed.connect(_retry)
 	overlay.get_node("Tarjeta/Menu").pressed.connect(Game.go_to_menu)
-	hud.add_child(overlay)
+	_show_overlay()
 	get_tree().paused = true
 	resume.grab_focus()
 
 
 func _resume() -> void:
+	overlay.hide()
 	overlay.queue_free()
 	overlay = null
+	hud.focus_behavior_recursive = hud_focus_before_overlay
 	get_tree().paused = false
 	state = State.PLAYING
 	if is_instance_valid(focus_before_pause):
@@ -167,10 +169,17 @@ func _retry() -> void:
 	get_tree().call_deferred("reload_current_scene")
 
 
+func _show_overlay() -> void:
+	hud_focus_before_overlay = hud.focus_behavior_recursive
+	hud.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+	overlay.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED
+	overlay.theme = hud.theme
+	hud.add_child(overlay)
+
+
 func _result(won: bool) -> void:
 	pause_button.hide()
 	overlay = (VICTORY_SCREEN if won else DEFEAT_SCREEN).instantiate()
-	overlay.theme = hud.theme
 	var card := overlay.get_node("Tarjeta")
 	var menu_button: Button = card.get_node("Menu")
 	menu_button.pressed.connect(Game.go_to_menu)
@@ -206,7 +215,7 @@ func _result(won: bool) -> void:
 		action = card.get_node("Reintentar")
 		action.pressed.connect(_retry)
 
-	hud.add_child(overlay)
+	_show_overlay()
 	if not won:
 		action.disabled = true
 		menu_button.disabled = true
