@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/tema-barrio.tres" id="tema"]
+[ext_resource type="Texture2D" path="res://assets/ui/pausa.png" id="icono_pausa"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/hud.png" id="1_xd1lk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k5fih"]
+atlas = ExtResource("1_xd1lk")
+region = Rect2(64, 64, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_corazon_vacio"]
+atlas = ExtResource("1_xd1lk")
+region = Rect2(128, 64, 64, 64)
+filter_clip = true
+
+[node name="Interfaz" type="Control" unique_id=393896653]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("tema")
+
+[node name="Vidas" type="Panel" parent="." unique_id=740128023]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 199.0
+offset_bottom = 52.0
+mouse_filter = 2
+
+[node name="Etiqueta" type="Label" parent="Vidas" unique_id=549896166]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 46.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 13
+text = "Michi"
+
+[node name="Corazones" type="Control" parent="Vidas" unique_id=1078853326]
+anchors_preset = 0
+offset_left = 42.0
+offset_top = 2.0
+offset_right = 42.0
+offset_bottom = 2.0
+mouse_filter = 2
+
+[node name="Corazon1" type="TextureRect" parent="Vidas/Corazones" unique_id=1972393593]
+layout_mode = 0
+offset_right = 44.0
+offset_bottom = 37.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_k5fih")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Corazon2" type="TextureRect" parent="Vidas/Corazones" unique_id=1866333312]
+layout_mode = 0
+offset_left = 17.0
+offset_right = 61.0
+offset_bottom = 37.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_k5fih")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Corazon3" type="TextureRect" parent="Vidas/Corazones" unique_id=337839642]
+layout_mode = 0
+offset_left = 34.0
+offset_right = 78.0
+offset_bottom = 37.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_k5fih")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Corazon4" type="TextureRect" parent="Vidas/Corazones" unique_id=996287548]
+layout_mode = 0
+offset_left = 51.0
+offset_right = 95.0
+offset_bottom = 37.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_k5fih")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Corazon5" type="TextureRect" parent="Vidas/Corazones" unique_id=103150666]
+layout_mode = 0
+offset_left = 68.0
+offset_right = 112.0
+offset_bottom = 37.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_k5fih")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Corazon6" type="TextureRect" parent="Vidas/Corazones" unique_id=1870331994]
+layout_mode = 0
+offset_left = 85.0
+offset_right = 129.0
+offset_bottom = 37.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_k5fih")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Corazon7" type="TextureRect" parent="Vidas/Corazones" unique_id=1583381290]
+layout_mode = 0
+offset_left = 102.0
+offset_right = 146.0
+offset_bottom = 37.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_k5fih")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="CorazonVacio" type="TextureRect" parent="Vidas"]
+visible = false
+mouse_filter = 2
+texture = SubResource("AtlasTexture_corazon_vacio")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Nivel" type="Panel" parent="." unique_id=826376243]
+layout_mode = 0
+offset_left = -104.0
+offset_top = 12.0
+offset_right = 104.0
+offset_bottom = 55.0
+mouse_filter = 2
+anchor_left = 0.5
+anchor_right = 0.5
+
+[node name="Titulo" type="Label" parent="Nivel" unique_id=678143470]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 4.0
+offset_right = 197.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 13
+text = "{nivel}"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_type_variation = &"Titulo"
+
+[node name="Objetivo" type="Label" parent="Nivel"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 21.0
+offset_right = 197.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 11
+text = "Meta: {vidas}/{maximo} vidas"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_type_variation = &"Detalle"
+
+[node name="Pausa" type="Button" parent="." unique_id=462731142]
+custom_minimum_size = Vector2(41, 40)
+layout_mode = 0
+offset_left = -53.0
+offset_top = 12.0
+offset_right = -12.0
+offset_bottom = 52.0
+theme_override_font_sizes/font_size = 13
+anchor_left = 1.0
+anchor_right = 1.0
+icon = ExtResource("icono_pausa")
+icon_alignment = 1
+tooltip_text = "Pausa (Esc)"
+accessibility_name = "Pausa"
+
+[node name="Controles" type="Panel" parent="." unique_id=1522743798]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 58.0
+offset_right = 200.0
+offset_bottom = 102.0
+mouse_filter = 2
+
+[node name="Texto" type="Label" parent="Controles" unique_id=2109709661]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 6.0
+offset_right = 10.0
+offset_bottom = 6.0
+theme_override_font_sizes/font_size = 12
+text = "A/D  Moverse     W  Saltar\nSube a las terrazas"
+theme_type_variation = &"Detalle"

@@ -1,0 +1,150 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/marco.png" id="marco"]
+[ext_resource type="Texture2D" path="res://assets/ui/boton.png" id="boton"]
+[ext_resource type="Texture2D" path="res://assets/ui/foco.png" id="foco"]
+
+[sub_resource type="StyleBoxTexture" id="Panel"]
+texture = ExtResource("marco")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
+content_margin_left = 9.0
+content_margin_top = 4.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
+modulate_color = Color(0.533333, 0.376471, 0.321569, 1)
+
+[sub_resource type="StyleBoxTexture" id="Normal"]
+texture = ExtResource("boton")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 7.0
+content_margin_top = 4.0
+content_margin_right = 7.0
+content_margin_bottom = 4.0
+modulate_color = Color(0.509804, 0.356863, 0.317647, 1)
+
+[sub_resource type="StyleBoxTexture" id="Hover"]
+texture = ExtResource("boton")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 7.0
+content_margin_top = 4.0
+content_margin_right = 7.0
+content_margin_bottom = 4.0
+modulate_color = Color(0.631373, 0.466667, 0.388235, 1)
+
+[sub_resource type="StyleBoxTexture" id="Pressed"]
+texture = ExtResource("boton")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 7.0
+content_margin_top = 4.0
+content_margin_right = 7.0
+content_margin_bottom = 4.0
+modulate_color = Color(0.427451, 0.298039, 0.282353, 1)
+
+[sub_resource type="StyleBoxTexture" id="Disabled"]
+texture = ExtResource("boton")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 7.0
+content_margin_top = 4.0
+content_margin_right = 7.0
+content_margin_bottom = 4.0
+modulate_color = Color(0.419608, 0.352941, 0.345098, 1)
+
+[sub_resource type="StyleBoxTexture" id="Focus"]
+texture = ExtResource("foco")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+modulate_color = Color(1.000000, 0.956863, 0.858824, 1)
+
+[sub_resource type="StyleBoxTexture" id="Primary"]
+texture = ExtResource("boton")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 7.0
+content_margin_top = 4.0
+content_margin_right = 7.0
+content_margin_bottom = 4.0
+modulate_color = Color(0.937255, 0.729412, 0.529412, 1)
+
+[sub_resource type="StyleBoxTexture" id="PrimaryHover"]
+texture = ExtResource("boton")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 7.0
+content_margin_top = 4.0
+content_margin_right = 7.0
+content_margin_bottom = 4.0
+modulate_color = Color(0.968627, 0.792157, 0.658824, 1)
+
+[sub_resource type="StyleBoxTexture" id="PrimaryPressed"]
+texture = ExtResource("boton")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+content_margin_left = 7.0
+content_margin_top = 4.0
+content_margin_right = 7.0
+content_margin_bottom = 4.0
+modulate_color = Color(0.843137, 0.650980, 0.494118, 1)
+
+[sub_resource type="StyleBoxLine" id="Divisor"]
+color = Color(0.87, 0.68, 0.54, 0.38)
+thickness = 1
+
+[resource]
+default_font_size = 13
+Panel/styles/panel = SubResource("Panel")
+HSeparator/styles/separator = SubResource("Divisor")
+Button/styles/normal = SubResource("Normal")
+Button/styles/hover = SubResource("Hover")
+Button/styles/pressed = SubResource("Pressed")
+Button/styles/disabled = SubResource("Disabled")
+Button/styles/focus = SubResource("Focus")
+Button/colors/font_color = Color(1.000000, 0.941176, 0.866667, 1)
+Button/colors/font_hover_color = Color(1.000000, 0.976471, 0.917647, 1)
+Button/colors/font_pressed_color = Color(1.000000, 0.941176, 0.866667, 1)
+Button/colors/font_focus_color = Color(1.000000, 0.976471, 0.917647, 1)
+Button/colors/font_disabled_color = Color(0.815686, 0.756863, 0.733333, 1)
+Button/colors/icon_normal_color = Color(0.968627, 0.831373, 0.682353, 1)
+Button/colors/icon_hover_color = Color(1.000000, 0.941176, 0.807843, 1)
+Button/colors/icon_pressed_color = Color(1.000000, 0.870588, 0.721569, 1)
+Button/colors/icon_focus_color = Color(1.000000, 0.941176, 0.807843, 1)
+Button/colors/icon_disabled_color = Color(0.737255, 0.690196, 0.674510, 1)
+BotonPrincipal/base_type = &"Button"
+BotonPrincipal/styles/normal = SubResource("Primary")
+BotonPrincipal/styles/hover = SubResource("PrimaryHover")
+BotonPrincipal/styles/pressed = SubResource("PrimaryPressed")
+BotonPrincipal/colors/font_color = Color(0.200000, 0.152941, 0.184314, 1)
+BotonPrincipal/colors/font_hover_color = Color(0.200000, 0.152941, 0.184314, 1)
+BotonPrincipal/colors/font_pressed_color = Color(0.200000, 0.152941, 0.184314, 1)
+BotonPrincipal/colors/font_focus_color = Color(0.200000, 0.152941, 0.184314, 1)
+Label/colors/font_color = Color(1.000000, 0.941176, 0.866667, 1)
+Titulo/base_type = &"Label"
+Titulo/colors/font_color = Color(0.941176, 0.741176, 0.568627, 1)
+Detalle/base_type = &"Label"
+Detalle/colors/font_color = Color(0.929412, 0.811765, 0.721569, 1)

@@ -1,0 +1,212 @@
+[gd_scene load_steps=17 format=3]
+[ext_resource type="Script" path="res://scripts/nivel.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/parque.png" id="2"]
+[ext_resource type="TileSet" path="res://assets/terrain/vecindarios.tres" id="3"]
+[ext_resource type="PackedScene" path="res://escenas/nina.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://escenas/gris.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://escenas/picos.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://escenas/charco.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://escenas/pug.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://escenas/banera.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz_nivel.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://escenas/edificio_balcones.tscn" id="plataforma_edificio_balcones"]
+[ext_resource type="PackedScene" path="res://escenas/jardinera.tscn" id="plataforma_jardinera"]
+[ext_resource type="PackedScene" path="res://escenas/pasarela.tscn" id="plataforma_pasarela"]
+[ext_resource type="Texture2D" path="res://assets/terrain/farol.png" id="decor_farol"]
+[ext_resource type="Texture2D" path="res://assets/terrain/maceta.png" id="decor_maceta"]
+
+[sub_resource type="RectangleShape2D" id="limit"]
+size = Vector2(16, 520)
+
+[node name="Nivel2" type="Node2D"]
+process_mode = 3
+script = ExtResource("1")
+number = 2
+nombre_nivel = "El parque de jacarandas"
+tipo_michi = 1
+color_panel = Color(0.447059, 0.341176, 0.494118, 1)
+color_acento = Color(0.921569, 0.776471, 0.956863, 1)
+
+[node name="Paisaje" type="Parallax2D" parent="."]
+z_index = -5
+scroll_scale = Vector2(0.33, 0)
+repeat_size = Vector2(1228.000, 0)
+repeat_times = 2
+
+[node name="Fachadas" type="Sprite2D" parent="Paisaje"]
+texture = ExtResource("2")
+centered = false
+scale = Vector2(0.34611048, 0.34611048)
+
+[node name="FachadasReflejo" type="Sprite2D" parent="Paisaje"]
+position = Vector2(614.000, 0)
+texture = ExtResource("2")
+centered = false
+scale = Vector2(0.34611048, 0.34611048)
+flip_h = true
+
+[node name="PisosYMuros" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAAkAAAAAAAEAAAAAAAoAAAABAAEAAAAAAAsAAAACAAEAAAABAAkAAAAAAAEAAAABAAoAAAABAAEAAAABAAsAAAACAAEAAAACAAkAAAAAAAEAAAACAAoAAAABAAEAAAACAAsAAAACAAEAAAADAAkAAAAAAAEAAAADAAoAAAABAAEAAAADAAsAAAACAAEAAAAEAAkAAAAAAAEAAAAEAAoAAAABAAEAAAAEAAsAAAACAAEAAAAFAAkAAAAAAAEAAAAFAAoAAAABAAEAAAAFAAsAAAACAAEAAAAGAAkAAAAAAAEAAAAGAAoAAAABAAEAAAAGAAsAAAACAAEAAAAHAAkAAAAAAAEAAAAHAAoAAAABAAEAAAAHAAsAAAACAAEAAAAIAAkAAAAAAAEAAAAIAAoAAAABAAEAAAAIAAsAAAACAAEAAAAJAAkAAAAAAAEAAAAJAAoAAAABAAEAAAAJAAsAAAACAAEAAAAKAAkAAAAAAAEAAAAKAAoAAAABAAEAAAAKAAsAAAACAAEAAAALAAkAAAAAAAEAAAALAAoAAAABAAEAAAALAAsAAAACAAEAAAAMAAgAAAAAAAEAAAAMAAkAAAABAAEAAAAMAAoAAAABAAEAAAAMAAsAAAACAAEAAAANAAgAAAAAAAEAAAANAAkAAAABAAEAAAANAAoAAAABAAEAAAANAAsAAAACAAEAAAAOAAgAAAAAAAEAAAAOAAkAAAABAAEAAAAOAAoAAAABAAEAAAAOAAsAAAACAAEAAAAPAAgAAAAAAAEAAAAPAAkAAAABAAEAAAAPAAoAAAABAAEAAAAPAAsAAAACAAEAAAAQAAgAAAAAAAEAAAAQAAkAAAABAAEAAAAQAAoAAAABAAEAAAAQAAsAAAACAAEAAAARAAgAAAAAAAEAAAARAAkAAAABAAEAAAARAAoAAAABAAEAAAARAAsAAAACAAEAAAASAAkAAAAAAAEAAAASAAoAAAABAAEAAAASAAsAAAACAAEAAAATAAkAAAAAAAEAAAATAAoAAAABAAEAAAATAAsAAAACAAEAAAAUAAkAAAAAAAEAAAAUAAoAAAABAAEAAAAUAAsAAAACAAEAAAAVAAkAAAAAAAEAAAAVAAoAAAABAAEAAAAVAAsAAAACAAEAAAAWAAkAAAAAAAEAAAAWAAoAAAABAAEAAAAWAAsAAAACAAEAAAAXAAkAAAAAAAEAAAAXAAoAAAABAAEAAAAXAAsAAAACAAEAAAAYAAkAAAAAAAEAAAAYAAoAAAABAAEAAAAYAAsAAAACAAEAAAAZAAkAAAAAAAEAAAAZAAoAAAABAAEAAAAZAAsAAAACAAEAAAAaAAkAAAAAAAEAAAAaAAoAAAABAAEAAAAaAAsAAAACAAEAAAAbAAgAAAAAAAEAAAAbAAkAAAABAAEAAAAbAAoAAAABAAEAAAAbAAsAAAACAAEAAAAcAAgAAAAAAAEAAAAcAAkAAAABAAEAAAAcAAoAAAABAAEAAAAcAAsAAAACAAEAAAAdAAgAAAAAAAEAAAAdAAkAAAABAAEAAAAdAAoAAAABAAEAAAAdAAsAAAACAAEAAAAeAAcAAAAAAAEAAAAeAAgAAAABAAEAAAAeAAkAAAABAAEAAAAeAAoAAAABAAEAAAAeAAsAAAACAAEAAAAfAAcAAAAAAAEAAAAfAAgAAAABAAEAAAAfAAkAAAABAAEAAAAfAAoAAAABAAEAAAAfAAsAAAACAAEAAAAgAAcAAAAAAAEAAAAgAAgAAAABAAEAAAAgAAkAAAABAAEAAAAgAAoAAAABAAEAAAAgAAsAAAACAAEAAAAhAAcAAAAAAAEAAAAhAAgAAAABAAEAAAAhAAkAAAABAAEAAAAhAAoAAAABAAEAAAAhAAsAAAACAAEAAAAiAAcAAAAAAAEAAAAiAAgAAAABAAEAAAAiAAkAAAABAAEAAAAiAAoAAAABAAEAAAAiAAsAAAACAAEAAAAjAAkAAAAAAAEAAAAjAAoAAAABAAEAAAAjAAsAAAACAAEAAAAkAAkAAAAAAAEAAAAkAAoAAAABAAEAAAAkAAsAAAACAAEAAAAlAAkAAAAAAAEAAAAlAAoAAAABAAEAAAAlAAsAAAACAAEAAAAmAAkAAAAAAAEAAAAmAAoAAAABAAEAAAAmAAsAAAACAAEAAAAnAAkAAAAAAAEAAAAnAAoAAAABAAEAAAAnAAsAAAACAAEAAAAoAAkAAAAAAAEAAAAoAAoAAAABAAEAAAAoAAsAAAACAAEAAAApAAkAAAAAAAEAAAApAAoAAAABAAEAAAApAAsAAAACAAEAAAAqAAkAAAAAAAEAAAAqAAoAAAABAAEAAAAqAAsAAAACAAEAAAArAAkAAAAAAAEAAAArAAoAAAABAAEAAAArAAsAAAACAAEAAAAsAAkAAAAAAAEAAAAsAAoAAAABAAEAAAAsAAsAAAACAAEAAAAtAAkAAAAAAAEAAAAtAAoAAAABAAEAAAAtAAsAAAACAAEAAAAuAAkAAAAAAAEAAAAuAAoAAAABAAEAAAAuAAsAAAACAAEAAAAvAAkAAAAAAAEAAAAvAAoAAAABAAEAAAAvAAsAAAACAAEAAAAwAAkAAAAAAAEAAAAwAAoAAAABAAEAAAAwAAsAAAACAAEAAAAxAAgAAAAAAAEAAAAxAAkAAAABAAEAAAAxAAoAAAABAAEAAAAxAAsAAAACAAEAAAAyAAgAAAAAAAEAAAAyAAkAAAABAAEAAAAyAAoAAAABAAEAAAAyAAsAAAACAAEAAAAzAAgAAAAAAAEAAAAzAAkAAAABAAEAAAAzAAoAAAABAAEAAAAzAAsAAAACAAEAAAA0AAgAAAAAAAEAAAA0AAkAAAABAAEAAAA0AAoAAAABAAEAAAA0AAsAAAACAAEAAAA1AAgAAAAAAAEAAAA1AAkAAAABAAEAAAA1AAoAAAABAAEAAAA1AAsAAAACAAEAAAA2AAkAAAAAAAEAAAA2AAoAAAABAAEAAAA2AAsAAAACAAEAAAA3AAkAAAAAAAEAAAA3AAoAAAABAAEAAAA3AAsAAAACAAEAAAA4AAkAAAAAAAEAAAA4AAoAAAABAAEAAAA4AAsAAAACAAEAAAA5AAkAAAAAAAEAAAA5AAoAAAABAAEAAAA5AAsAAAACAAEAAAA6AAkAAAAAAAEAAAA6AAoAAAABAAEAAAA6AAsAAAACAAEAAAA7AAkAAAAAAAEAAAA7AAoAAAABAAEAAAA7AAsAAAACAAEAAAA8AAkAAAAAAAEAAAA8AAoAAAABAAEAAAA8AAsAAAACAAEAAAA9AAkAAAAAAAEAAAA9AAoAAAABAAEAAAA9AAsAAAACAAEAAAA+AAkAAAAAAAEAAAA+AAoAAAABAAEAAAA+AAsAAAACAAEAAAA/AAkAAAAAAAEAAAA/AAoAAAABAAEAAAA/AAsAAAACAAEAAABAAAkAAAAAAAEAAABAAAoAAAABAAEAAABAAAsAAAACAAEAAABBAAkAAAAAAAEAAABBAAoAAAABAAEAAABBAAsAAAACAAEAAABCAAgAAAAAAAEAAABCAAkAAAABAAEAAABCAAoAAAABAAEAAABCAAsAAAACAAEAAABDAAgAAAAAAAEAAABDAAkAAAABAAEAAABDAAoAAAABAAEAAABDAAsAAAACAAEAAABEAAgAAAAAAAEAAABEAAkAAAABAAEAAABEAAoAAAABAAEAAABEAAsAAAACAAEAAABFAAgAAAAAAAEAAABFAAkAAAABAAEAAABFAAoAAAABAAEAAABFAAsAAAACAAEAAABGAAgAAAAAAAEAAABGAAkAAAABAAEAAABGAAoAAAABAAEAAABGAAsAAAACAAEAAABHAAkAAAAAAAEAAABHAAoAAAABAAEAAABHAAsAAAACAAEAAABIAAkAAAAAAAEAAABIAAoAAAABAAEAAABIAAsAAAACAAEAAABJAAkAAAAAAAEAAABJAAoAAAABAAEAAABJAAsAAAACAAEAAABKAAkAAAAAAAEAAABKAAoAAAABAAEAAABKAAsAAAACAAEAAABLAAkAAAAAAAEAAABLAAoAAAABAAEAAABLAAsAAAACAAEAAABMAAkAAAAAAAEAAABMAAoAAAABAAEAAABMAAsAAAACAAEAAABNAAkAAAAAAAEAAABNAAoAAAABAAEAAABNAAsAAAACAAEAAABOAAkAAAAAAAEAAABOAAoAAAABAAEAAABOAAsAAAACAAEAAABPAAkAAAAAAAEAAABPAAoAAAABAAEAAABPAAsAAAACAAEAAAA=")
+tile_set = ExtResource("3")
+
+[node name="Ambiente" type="Node2D" parent="."]
+z_index = -3
+
+[node name="Maceta1" type="Sprite2D" parent="Ambiente"]
+position = Vector2(176, 288)
+centered = false
+offset = Vector2(-23, -43)
+texture = ExtResource("decor_maceta")
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Farol2" type="Sprite2D" parent="Ambiente"]
+position = Vector2(753, 289)
+centered = false
+offset = Vector2(-39, -91)
+texture = ExtResource("decor_farol")
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Maceta3" type="Sprite2D" parent="Ambiente"]
+position = Vector2(865, 256)
+centered = false
+offset = Vector2(-23, -43)
+texture = ExtResource("decor_maceta")
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Maceta4" type="Sprite2D" parent="Ambiente"]
+position = Vector2(1351, 288)
+centered = false
+offset = Vector2(-23, -43)
+texture = ExtResource("decor_maceta")
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Farol5" type="Sprite2D" parent="Ambiente"]
+position = Vector2(2006, 289)
+centered = false
+offset = Vector2(-39, -91)
+texture = ExtResource("decor_farol")
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Maceta6" type="Sprite2D" parent="Ambiente"]
+position = Vector2(2438, 288)
+centered = false
+offset = Vector2(-23, -43)
+texture = ExtResource("decor_maceta")
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Tejados" type="Node2D" parent="."]
+
+[node name="Jardinera1" parent="Tejados" instance=ExtResource("plataforma_jardinera")]
+position = Vector2(357, 225)
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Pasarela1" parent="Tejados" instance=ExtResource("plataforma_pasarela")]
+position = Vector2(610, 211)
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Jardinera2" parent="Tejados" instance=ExtResource("plataforma_jardinera")]
+position = Vector2(978, 183)
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Pasarela2" parent="Tejados" instance=ExtResource("plataforma_pasarela")]
+position = Vector2(1279, 227)
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="EdificioBalcones1" parent="Tejados" instance=ExtResource("plataforma_edificio_balcones")]
+position = Vector2(1556, 211)
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Jardinera3" parent="Tejados" instance=ExtResource("plataforma_jardinera")]
+position = Vector2(2096, 218)
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Pasarela3" parent="Tejados" instance=ExtResource("plataforma_pasarela")]
+position = Vector2(2337, 232)
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Limites" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Inicio" type="CollisionShape2D" parent="Limites"]
+position = Vector2(-8, 150)
+shape = SubResource("limit")
+
+[node name="Final" type="CollisionShape2D" parent="Limites"]
+position = Vector2(2568, 150)
+shape = SubResource("limit")
+
+[node name="Nina" parent="." instance=ExtResource("4")]
+position = Vector2(80, 287)
+
+[node name="Camara" type="Camera2D" parent="Nina"]
+position = Vector2(0, -108)
+limit_left = 0
+limit_top = 0
+limit_right = 2560
+limit_bottom = 360
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Michi" parent="." instance=ExtResource("5")]
+process_mode = 1
+z_index = 2
+position = Vector2(2482, 288)
+
+[node name="Obstaculos" type="Node2D" parent="."]
+process_mode = 1
+z_index = 1
+
+[node name="Charco1" parent="Obstaculos" instance=ExtResource("7")]
+position = Vector2(250, 288)
+
+[node name="Picos2" parent="Obstaculos" instance=ExtResource("6")]
+position = Vector2(540, 256)
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Pug3" parent="Obstaculos" instance=ExtResource("8")]
+position = Vector2(622, 288)
+distance = 131.0
+speed = 87.0
+warning_time = 0.5
+
+[node name="Charco4" parent="Obstaculos" instance=ExtResource("7")]
+position = Vector2(1048, 224)
+
+[node name="Banera5" parent="Obstaculos" instance=ExtResource("9")]
+position = Vector2(1180, 288)
+distance = 113.0
+speed = 89.0
+warning_time = 0.62
+
+[node name="Picos6" parent="Obstaculos" instance=ExtResource("6")]
+position = Vector2(1405, 288)
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Pug7" parent="Obstaculos" instance=ExtResource("8")]
+position = Vector2(1600, 256)
+distance = 105.0
+speed = 90.0
+warning_time = 0.46
+
+[node name="Charco8" parent="Obstaculos" instance=ExtResource("7")]
+position = Vector2(1820, 288)
+
+[node name="Banera9" parent="Obstaculos" instance=ExtResource("9")]
+position = Vector2(1890, 288)
+distance = 146.0
+speed = 92.0
+warning_time = 0.53
+
+[node name="Picos10" parent="Obstaculos" instance=ExtResource("6")]
+position = Vector2(2190, 256)
+modulate = Color(0.86, 0.98, 0.88, 1)
+
+[node name="Charco11" parent="Obstaculos" instance=ExtResource("7")]
+position = Vector2(2368, 288)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Interfaz" parent="HUD" instance=ExtResource("10")]
+
+[node name="ResultadoAudio" type="AudioStreamPlayer" parent="."]
+volume_db = -6.0

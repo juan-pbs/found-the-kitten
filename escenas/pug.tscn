@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3]
+[ext_resource type="Script" path="res://scripts/perro.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/pug.tres" id="2"]
+
+[ext_resource type="Texture2D" path="res://assets/terrain/sombra-objeto.png" id="3"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(40, 32)
+
+[sub_resource type="RectangleShape2D" id="zona"]
+size = Vector2(192, 76)
+
+[node name="Pug" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1")
+
+[node name="Sombra" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+scale = Vector2(1.3, 1)
+texture = ExtResource("3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -24)
+sprite_frames = ExtResource("2")
+animation = &"rest"
+
+[node name="Golpe" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("shape")
+
+[node name="ZonaAlerta" type="Area2D" parent="."]
+position = Vector2(0, -24)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Alcance" type="CollisionShape2D" parent="ZonaAlerta"]
+shape = SubResource("zona")

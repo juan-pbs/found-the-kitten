@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/tema-barrio.tres" id="tema"]
+
+[node name="Pausa" type="Control" unique_id=1689621756]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("tema")
+
+[node name="Sombra" type="ColorRect" parent="." unique_id=999469843]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.12, 0.065, 0.12, 0.56)
+
+[node name="Tarjeta" type="Panel" parent="." unique_id=1433967644]
+layout_mode = 0
+offset_left = -156.0
+offset_top = -103.0
+offset_right = 156.0
+offset_bottom = 103.0
+mouse_filter = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[node name="Titulo" type="Label" parent="Tarjeta" unique_id=1201419469]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 17.0
+offset_right = 294.0
+offset_bottom = 59.0
+theme_override_font_sizes/font_size = 28
+text = "Pausa"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_type_variation = &"Titulo"
+
+[node name="Nivel" type="Label" parent="Tarjeta" unique_id=463608761]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 59.0
+offset_right = 294.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 14
+text = "{nivel}"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_type_variation = &"Detalle"
+
+[node name="Divisor" type="HSeparator" parent="Tarjeta"]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 94.0
+offset_right = 277.0
+offset_bottom = 95.0
+mouse_filter = 2
+
+[node name="Continuar" type="Button" parent="Tarjeta" unique_id=1941356651]
+custom_minimum_size = Vector2(264, 35)
+layout_mode = 0
+offset_left = 24.0
+offset_top = 107.0
+offset_right = 288.0
+offset_bottom = 142.0
+theme_override_font_sizes/font_size = 13
+text = "Continuar"
+theme_type_variation = &"BotonPrincipal"
+
+[node name="Reiniciar" type="Button" parent="Tarjeta" unique_id=354447334]
+custom_minimum_size = Vector2(128, 34)
+layout_mode = 0
+offset_left = 24.0
+offset_top = 150.0
+offset_right = 152.0
+offset_bottom = 184.0
+theme_override_font_sizes/font_size = 13
+text = "Reiniciar"
+
+[node name="Menu" type="Button" parent="Tarjeta" unique_id=580984021]
+custom_minimum_size = Vector2(128, 34)
+layout_mode = 0
+offset_left = 160.0
+offset_top = 150.0
+offset_right = 288.0
+offset_bottom = 184.0
+theme_override_font_sizes/font_size = 13
+text = "Menú principal"

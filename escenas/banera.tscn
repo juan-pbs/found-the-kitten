@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="Script" path="res://scripts/obstaculo.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/banera.tres" id="2"]
+
+[ext_resource type="Texture2D" path="res://assets/terrain/sombra-objeto.png" id="3"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(48, 38)
+
+[node name="Banera" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1")
+
+[node name="Sombra" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+scale = Vector2(1.62, 1)
+texture = ExtResource("3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -24)
+sprite_frames = ExtResource("2")
+animation = &"rest"
+
+[node name="Golpe" type="CollisionShape2D" parent="."]
+position = Vector2(0, -19)
+shape = SubResource("shape")

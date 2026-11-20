@@ -1,0 +1,634 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/menu.gd" id="menu"]
+[ext_resource type="Script" path="res://scripts/parada_menu.gd" id="parada"]
+[ext_resource type="Theme" path="res://assets/ui/tema-barrio.tres" id="tema"]
+[ext_resource type="FontFile" path="res://assets/ui/pixelify-sans/PixelifySans.ttf" id="letra"]
+[ext_resource type="Texture2D" path="res://assets/ui/mapa-barrios.png" id="mapa"]
+[ext_resource type="Texture2D" path="res://assets/ui/candado.png" id="candado"]
+[ext_resource type="Texture2D" path="res://assets/sprites/hud.png" id="hud"]
+[ext_resource type="Texture2D" path="res://assets/terrain/pisos-barrios.png" id="atlas_piso"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/nina.tres" id="nina"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/atigrado.tres" id="atigrado"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/gris.tres" id="gris"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/calico.tres" id="calico"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/vecindad.png" id="vecindad"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/parque.png" id="parque"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/plaza.png" id="plaza"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/callejon.png" id="callejon"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/azoteas.png" id="azoteas"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/jardin.png" id="jardin"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/avenida.png" id="avenida"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/ultimo-tejado.png" id="ultimo-tejado"]
+
+[sub_resource type="FontVariation" id="LetraTitulo"]
+base_font = ExtResource("letra")
+variation_opentype = {"wght": 650}
+
+[sub_resource type="AtlasTexture" id="Estrella"]
+atlas = ExtResource("hud")
+region = Rect2(213, 86, 22, 20)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Pavimento"]
+resource_local_to_scene = true
+atlas = ExtResource("atlas_piso")
+region = Rect2(0, 0, 32, 16)
+filter_clip = true
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("tema")
+script = ExtResource("menu")
+
+[node name="Fondo" type="TextureRect" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("vecindad")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Sombra" type="ColorRect" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.160784, 0.105882, 0.141176, 0.65)
+
+[node name="Encabezado" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 11.0
+offset_right = 623.0
+offset_bottom = 69.0
+mouse_filter = 2
+
+[node name="Titulo" type="Label" parent="Encabezado"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 4.0
+offset_right = 398.0
+offset_bottom = 54.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 38
+text = "Found the Kitten"
+vertical_alignment = 1
+theme_type_variation = &"Titulo"
+theme_override_fonts/font = SubResource("LetraTitulo")
+
+[node name="Estrella" type="TextureRect" parent="Encabezado"]
+layout_mode = 0
+offset_left = 465.0
+offset_top = 20.0
+offset_right = 487.0
+offset_bottom = 39.0
+mouse_filter = 2
+texture = SubResource("Estrella")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Total" type="Label" parent="Encabezado"]
+layout_mode = 0
+offset_left = 473.0
+offset_top = 12.0
+offset_right = 588.0
+offset_bottom = 47.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+text = "{estrellas} / {maximo} estrellas"
+vertical_alignment = 1
+theme_type_variation = &"Detalle"
+horizontal_alignment = 2
+
+[node name="Ficha" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 79.0
+offset_right = 374.0
+offset_bottom = 306.0
+mouse_filter = 2
+
+[node name="Vista" type="Control" parent="Ficha"]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 347.0
+offset_bottom = 145.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="Paisaje" type="TextureRect" parent="Ficha/Vista"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 337.0
+offset_bottom = 135.0
+mouse_filter = 2
+texture = ExtResource("vecindad")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Pavimento" type="TextureRect" parent="Ficha/Vista"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 123.0
+offset_right = 337.0
+offset_bottom = 135.0
+mouse_filter = 2
+texture = SubResource("Pavimento")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Nina" type="AnimatedSprite2D" parent="Ficha/Vista"]
+position = Vector2(75, 99)
+sprite_frames = ExtResource("nina")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="Michi" type="AnimatedSprite2D" parent="Ficha/Vista"]
+position = Vector2(259, 99)
+sprite_frames = ExtResource("atigrado")
+animation = &"wait"
+autoplay = "wait"
+
+[node name="Titulo" type="Label" parent="Ficha"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 147.0
+offset_right = 340.0
+offset_bottom = 180.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 25
+text = "La vecindad"
+vertical_alignment = 1
+theme_type_variation = &"Titulo"
+theme_override_fonts/font = SubResource("LetraTitulo")
+
+[node name="Record" type="Label" parent="Ficha"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 181.0
+offset_right = 222.0
+offset_bottom = 199.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+text = "Récord: 0/7 estrellas"
+vertical_alignment = 1
+
+[node name="Meta" type="Label" parent="Ficha"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 199.0
+offset_right = 222.0
+offset_bottom = 216.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Meta: 1/7 vidas"
+vertical_alignment = 1
+theme_type_variation = &"Detalle"
+
+[node name="Requisito" type="Label" parent="Ficha"]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 181.0
+offset_right = 220.0
+offset_bottom = 216.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 13
+text = "Completa el nivel anterior\npara desbloquear esta parada."
+vertical_alignment = 1
+theme_type_variation = &"Detalle"
+visible = false
+
+[node name="Jugar" type="Button" parent="Ficha"]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 182.0
+offset_right = 341.0
+offset_bottom = 214.0
+theme_type_variation = &"BotonPrincipal"
+text = "Jugar"
+
+[node name="Mapa" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 383.0
+offset_top = 79.0
+offset_right = 623.0
+offset_bottom = 306.0
+mouse_filter = 2
+
+[node name="Titulo" type="Label" parent="Mapa"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = 231.0
+offset_bottom = 47.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "Ruta de rescate"
+vertical_alignment = 1
+theme_type_variation = &"Titulo"
+theme_override_fonts/font = SubResource("LetraTitulo")
+horizontal_alignment = 1
+
+[node name="Trazado" type="TextureRect" parent="Mapa"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 49.0
+offset_right = 232.0
+offset_bottom = 212.0
+mouse_filter = 2
+texture = ExtResource("mapa")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Niveles" type="Control" parent="Mapa"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 49.0
+offset_right = 232.0
+offset_bottom = 212.0
+mouse_filter = 2
+
+[node name="Nivel1" type="Button" parent="Mapa/Niveles"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 22.0
+offset_right = 43.0
+offset_bottom = 54.0
+theme_override_fonts/font = SubResource("LetraTitulo")
+theme_override_font_sizes/font_size = 21
+text = "1"
+script = ExtResource("parada")
+nombre_nivel = "La vecindad"
+paisaje = ExtResource("vecindad")
+michi = ExtResource("atigrado")
+color_panel = Color(0.525490, 0.341176, 0.286275, 1)
+color_acento = Color(0.956863, 0.741176, 0.533333, 1)
+focus_neighbor_left = NodePath("../../../Ficha/Jugar")
+focus_neighbor_right = NodePath("../Nivel2")
+focus_neighbor_bottom = NodePath("../Nivel8")
+
+[node name="Candado" type="TextureRect" parent="Mapa/Niveles/Nivel1"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = -3.0
+offset_right = 39.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("candado")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Rescate" type="TextureRect" parent="Mapa/Niveles/Nivel1"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = -5.0
+offset_right = 40.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = SubResource("Estrella")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Nivel2" type="Button" parent="Mapa/Niveles"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 17.0
+offset_right = 98.0
+offset_bottom = 49.0
+theme_override_fonts/font = SubResource("LetraTitulo")
+theme_override_font_sizes/font_size = 21
+text = "2"
+script = ExtResource("parada")
+nombre_nivel = "El parque de jacarandas"
+paisaje = ExtResource("parque")
+michi = ExtResource("gris")
+color_panel = Color(0.447059, 0.341176, 0.494118, 1)
+color_acento = Color(0.921569, 0.776471, 0.956863, 1)
+focus_neighbor_left = NodePath("../Nivel1")
+focus_neighbor_right = NodePath("../Nivel3")
+focus_neighbor_bottom = NodePath("../Nivel7")
+
+[node name="Candado" type="TextureRect" parent="Mapa/Niveles/Nivel2"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = -3.0
+offset_right = 39.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("candado")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Rescate" type="TextureRect" parent="Mapa/Niveles/Nivel2"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = -5.0
+offset_right = 40.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = SubResource("Estrella")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Nivel3" type="Button" parent="Mapa/Niveles"]
+layout_mode = 0
+offset_left = 119.0
+offset_top = 32.0
+offset_right = 155.0
+offset_bottom = 64.0
+theme_override_fonts/font = SubResource("LetraTitulo")
+theme_override_font_sizes/font_size = 21
+text = "3"
+script = ExtResource("parada")
+nombre_nivel = "La plaza al atardecer"
+paisaje = ExtResource("plaza")
+michi = ExtResource("calico")
+color_panel = Color(0.537255, 0.294118, 0.337255, 1)
+color_acento = Color(0.984314, 0.760784, 0.588235, 1)
+focus_neighbor_left = NodePath("../Nivel2")
+focus_neighbor_right = NodePath("../Nivel4")
+focus_neighbor_bottom = NodePath("../Nivel6")
+
+[node name="Candado" type="TextureRect" parent="Mapa/Niveles/Nivel3"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = -3.0
+offset_right = 39.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("candado")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Rescate" type="TextureRect" parent="Mapa/Niveles/Nivel3"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = -5.0
+offset_right = 40.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = SubResource("Estrella")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Nivel4" type="Button" parent="Mapa/Niveles"]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 19.0
+offset_right = 211.0
+offset_bottom = 51.0
+theme_override_fonts/font = SubResource("LetraTitulo")
+theme_override_font_sizes/font_size = 21
+text = "4"
+script = ExtResource("parada")
+nombre_nivel = "El callejón"
+paisaje = ExtResource("callejon")
+michi = ExtResource("atigrado")
+color_panel = Color(0.541176, 0.345098, 0.243137, 1)
+color_acento = Color(0.964706, 0.772549, 0.513725, 1)
+focus_neighbor_left = NodePath("../Nivel3")
+focus_neighbor_bottom = NodePath("../Nivel5")
+
+[node name="Candado" type="TextureRect" parent="Mapa/Niveles/Nivel4"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = -3.0
+offset_right = 39.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("candado")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Rescate" type="TextureRect" parent="Mapa/Niveles/Nivel4"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = -5.0
+offset_right = 40.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = SubResource("Estrella")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Nivel5" type="Button" parent="Mapa/Niveles"]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 87.0
+offset_right = 210.0
+offset_bottom = 119.0
+theme_override_fonts/font = SubResource("LetraTitulo")
+theme_override_font_sizes/font_size = 21
+text = "5"
+script = ExtResource("parada")
+nombre_nivel = "Barrio de azoteas"
+paisaje = ExtResource("azoteas")
+michi = ExtResource("gris")
+color_panel = Color(0.301961, 0.443137, 0.447059, 1)
+color_acento = Color(0.956863, 0.788235, 0.627451, 1)
+focus_neighbor_left = NodePath("../Nivel6")
+focus_neighbor_top = NodePath("../Nivel4")
+focus_neighbor_bottom = NodePath("../../../Salir")
+
+[node name="Candado" type="TextureRect" parent="Mapa/Niveles/Nivel5"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = -3.0
+offset_right = 39.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("candado")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Rescate" type="TextureRect" parent="Mapa/Niveles/Nivel5"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = -5.0
+offset_right = 40.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = SubResource("Estrella")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Nivel6" type="Button" parent="Mapa/Niveles"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 112.0
+offset_right = 156.0
+offset_bottom = 144.0
+theme_override_fonts/font = SubResource("LetraTitulo")
+theme_override_font_sizes/font_size = 21
+text = "6"
+script = ExtResource("parada")
+nombre_nivel = "Casas del jardín"
+paisaje = ExtResource("jardin")
+michi = ExtResource("calico")
+color_panel = Color(0.337255, 0.431373, 0.329412, 1)
+color_acento = Color(0.882353, 0.858824, 0.607843, 1)
+focus_neighbor_left = NodePath("../Nivel7")
+focus_neighbor_right = NodePath("../Nivel5")
+focus_neighbor_top = NodePath("../Nivel3")
+focus_neighbor_bottom = NodePath("../../../Salir")
+
+[node name="Candado" type="TextureRect" parent="Mapa/Niveles/Nivel6"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = -3.0
+offset_right = 39.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("candado")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Rescate" type="TextureRect" parent="Mapa/Niveles/Nivel6"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = -5.0
+offset_right = 40.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = SubResource("Estrella")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Nivel7" type="Button" parent="Mapa/Niveles"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 95.0
+offset_right = 98.0
+offset_bottom = 127.0
+theme_override_fonts/font = SubResource("LetraTitulo")
+theme_override_font_sizes/font_size = 21
+text = "7"
+script = ExtResource("parada")
+nombre_nivel = "La avenida"
+paisaje = ExtResource("avenida")
+michi = ExtResource("gris")
+color_panel = Color(0.321569, 0.341176, 0.490196, 1)
+color_acento = Color(0.788235, 0.827451, 0.980392, 1)
+focus_neighbor_left = NodePath("../Nivel8")
+focus_neighbor_right = NodePath("../Nivel6")
+focus_neighbor_top = NodePath("../Nivel2")
+focus_neighbor_bottom = NodePath("../../../Salir")
+
+[node name="Candado" type="TextureRect" parent="Mapa/Niveles/Nivel7"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = -3.0
+offset_right = 39.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("candado")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Rescate" type="TextureRect" parent="Mapa/Niveles/Nivel7"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = -5.0
+offset_right = 40.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = SubResource("Estrella")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Nivel8" type="Button" parent="Mapa/Niveles"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 110.0
+offset_right = 45.0
+offset_bottom = 142.0
+theme_override_fonts/font = SubResource("LetraTitulo")
+theme_override_font_sizes/font_size = 21
+text = "8"
+script = ExtResource("parada")
+nombre_nivel = "El último tejado"
+paisaje = ExtResource("ultimo-tejado")
+michi = ExtResource("calico")
+color_panel = Color(0.474510, 0.321569, 0.509804, 1)
+color_acento = Color(1.000000, 0.749020, 0.666667, 1)
+focus_neighbor_left = NodePath("../../../Ficha/Jugar")
+focus_neighbor_right = NodePath("../Nivel7")
+focus_neighbor_top = NodePath("../Nivel1")
+focus_neighbor_bottom = NodePath("../../../Salir")
+
+[node name="Candado" type="TextureRect" parent="Mapa/Niveles/Nivel8"]
+layout_mode = 0
+offset_left = 27.0
+offset_top = -3.0
+offset_right = 39.0
+offset_bottom = 9.0
+mouse_filter = 2
+texture = ExtResource("candado")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Rescate" type="TextureRect" parent="Mapa/Niveles/Nivel8"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = -5.0
+offset_right = 40.0
+offset_bottom = 10.0
+mouse_filter = 2
+texture = SubResource("Estrella")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Pie" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 315.0
+offset_right = 538.0
+offset_bottom = 349.0
+mouse_filter = 2
+
+[node name="Navegacion" type="Label" parent="Pie"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 3.0
+offset_right = 341.0
+offset_bottom = 31.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+text = "Flechas para elegir   ·   Enter para jugar"
+vertical_alignment = 1
+theme_type_variation = &"Detalle"
+
+[node name="Salir" type="Button" parent="."]
+layout_mode = 0
+offset_left = 546.0
+offset_top = 315.0
+offset_right = 623.0
+offset_bottom = 349.0
+text = "Salir"
+focus_neighbor_left = NodePath("../Mapa/Niveles/Nivel8")
+focus_neighbor_top = NodePath("../Mapa/Niveles/Nivel5")

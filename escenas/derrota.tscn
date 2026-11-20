@@ -1,0 +1,208 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/tema-barrio.tres" id="tema"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/hud.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_derrota"]
+atlas = ExtResource("1")
+region = Rect2(128, 64, 64, 64)
+filter_clip = true
+
+[sub_resource type="Animation" id="Animation_reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sombra:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Tarjeta:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Tarjeta:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Tarjeta/CorazonVacio:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_game_over"]
+resource_name = "game_over"
+length = 0.90
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sombra:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.44),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Tarjeta:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.53),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Tarjeta:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.53, 0.74),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.87, 0.87), Vector2(1.04, 1.04), Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Tarjeta/CorazonVacio:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.39, 0.66, 0.88),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.4, 0.4), Vector2(0.4, 0.4), Vector2(1.20, 1.20), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_derrota"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"game_over": SubResource("Animation_game_over")
+}
+
+[node name="Derrota" type="Control" unique_id=902162290]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("tema")
+
+[node name="Sombra" type="ColorRect" parent="." unique_id=418314099]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.12, 0.065, 0.12, 0.70)
+
+[node name="Tarjeta" type="Panel" parent="." unique_id=122195459]
+layout_mode = 0
+offset_left = -156.0
+offset_top = -110.0
+offset_right = 156.0
+offset_bottom = 110.0
+mouse_filter = 2
+pivot_offset = Vector2(156, 110)
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+
+[node name="Titulo" type="Label" parent="Tarjeta" unique_id=1669373964]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = 292.0
+offset_bottom = 56.0
+theme_override_font_sizes/font_size = 28
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_type_variation = &"Titulo"
+
+[node name="Vidas" type="Label" parent="Tarjeta" unique_id=35099654]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 59.0
+offset_right = 292.0
+offset_bottom = 82.0
+theme_override_font_sizes/font_size = 14
+text = "El Michi se quedó sin vidas."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Reintentar" type="Button" parent="Tarjeta" unique_id=256613545]
+custom_minimum_size = Vector2(128, 31)
+layout_mode = 0
+offset_left = 24.0
+offset_top = 167.0
+offset_right = 152.0
+offset_bottom = 198.0
+theme_override_font_sizes/font_size = 13
+text = "Reintentar"
+theme_type_variation = &"BotonPrincipal"
+
+[node name="Menu" type="Button" parent="Tarjeta" unique_id=412260510]
+custom_minimum_size = Vector2(128, 31)
+layout_mode = 0
+offset_left = 160.0
+offset_top = 167.0
+offset_right = 288.0
+offset_bottom = 198.0
+theme_override_font_sizes/font_size = 13
+text = "Menú principal"
+
+[node name="CorazonVacio" type="TextureRect" parent="Tarjeta"]
+layout_mode = 0
+offset_left = 110.0
+offset_top = 78.0
+offset_right = 200.0
+offset_bottom = 168.0
+pivot_offset = Vector2(45, 45)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_derrota")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Animacion" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_derrota")
+}
