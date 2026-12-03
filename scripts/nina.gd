@@ -11,6 +11,7 @@ var jump_buffer := 0.0
 var hurt_time := 0.0
 var frozen := false
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var salto_audio: AudioStreamPlayer = $Salto
 
 
 func _ready() -> void:
@@ -28,7 +29,7 @@ func _physics_process(delta: float) -> void:
 		velocity.y = -fuerza_salto
 		grace = 0
 		jump_buffer = 0
-		$Salto.play()
+		salto_audio.play()
 	var direction := Input.get_axis(&"left", &"right")
 	velocity.x = move_toward(velocity.x, direction * velocidad, aceleracion * delta)
 	if direction != 0:
@@ -48,12 +49,13 @@ func _physics_process(delta: float) -> void:
 		sprite.play(&"walk" if absf(velocity.x) > 10.0 else &"idle")
 
 
-func hit(source_x: float) -> void:
+func hit(source_x: float, sonido_generico := true) -> void:
 	hurt_time = 0.90
 	velocity.x = -175.0 if source_x >= global_position.x else 175.0
 	velocity.y = -135.0
 	sprite.play(&"hurt")
-	$Golpe.play()
+	if sonido_generico:
+		$Golpe.play()
 
 
 func finish(animation: StringName) -> void:

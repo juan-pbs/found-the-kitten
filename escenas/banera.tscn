@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 [ext_resource type="Script" path="res://scripts/obstaculo.gd" id="1"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/banera.tres" id="2"]
 
 [ext_resource type="Texture2D" path="res://assets/terrain/sombra-objeto.png" id="3"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/obstaculos/banera.wav" id="audio"]
 
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(48, 38)
@@ -11,6 +13,7 @@ size = Vector2(48, 38)
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1")
+efecto_contacto = 2
 
 [node name="Sombra" type="Sprite2D" parent="."]
 position = Vector2(0, 1)
@@ -25,3 +28,9 @@ animation = &"rest"
 [node name="Golpe" type="CollisionShape2D" parent="."]
 position = Vector2(0, -19)
 shape = SubResource("shape")
+
+[node name="ImpactoAudio" type="AudioStreamPlayer2D" parent="."]
+bus = &"Efectos"
+stream = ExtResource("audio")
+volume_db = -8.0
+max_distance = 420.0

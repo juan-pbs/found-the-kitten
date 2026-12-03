@@ -1,6 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 [ext_resource type="Script" path="res://scripts/obstaculo.gd" id="1"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/charco.tres" id="2"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/obstaculos/salpicadura.wav" id="audio"]
 
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(26, 6)
@@ -19,3 +21,9 @@ autoplay = "rest"
 [node name="Golpe" type="CollisionShape2D" parent="."]
 position = Vector2(0, -3)
 shape = SubResource("shape")
+
+[node name="ImpactoAudio" type="AudioStreamPlayer2D" parent="."]
+bus = &"Efectos"
+stream = ExtResource("audio")
+volume_db = -7.0
+max_distance = 420.0

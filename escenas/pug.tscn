@@ -1,8 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 [ext_resource type="Script" path="res://scripts/perro.gd" id="1"]
 [ext_resource type="SpriteFrames" path="res://assets/sprites/pug.tres" id="2"]
 
 [ext_resource type="Texture2D" path="res://assets/terrain/sombra-objeto.png" id="3"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/obstaculos/perro.wav" id="audio"]
 
 [sub_resource type="RectangleShape2D" id="shape"]
 size = Vector2(40, 32)
@@ -37,3 +39,9 @@ monitorable = false
 
 [node name="Alcance" type="CollisionShape2D" parent="ZonaAlerta"]
 shape = SubResource("zona")
+
+[node name="CarreraAudio" type="AudioStreamPlayer2D" parent="."]
+bus = &"Efectos"
+stream = ExtResource("audio")
+volume_db = -8.0
+max_distance = 420.0

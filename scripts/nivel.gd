@@ -3,7 +3,9 @@ extends Node2D
 const PAUSE_SCREEN := preload("res://escenas/pausa.tscn")
 const VICTORY_SCREEN := preload("res://escenas/victoria.tscn")
 const DEFEAT_SCREEN := preload("res://escenas/derrota.tscn")
+const SOPORTES := preload("res://scripts/soportes_plataformas.gd")
 const TEMA_NIVEL := preload("res://scripts/tema_nivel.gd")
+const LUZ_NIVEL := preload("res://assets/ui/luz_nivel.gdshader")
 const ART := preload("res://scripts/sprites.gd")
 const HUD_ART := preload("res://assets/sprites/hud.png")
 const WIN := preload("res://assets/audio/victoria.wav")
@@ -15,6 +17,7 @@ enum State { PLAYING, PAUSED, COMPLETE, DEFEAT }
 @export_range(1, 8) var number := 1
 @export var nombre_nivel := "La vecindad"
 @export_enum("Atigrado", "Gris", "Calicó") var tipo_michi := 0
+@export var sonido_salto: AudioStream
 @export_group("Interfaz")
 @export var color_panel := Color("#886052")
 @export var color_acento := Color("#efba87")
@@ -24,16 +27,31 @@ var state := State.PLAYING
 var overlay: Control
 var focus_before_pause: Control
 var hud_focus_before_overlay := Control.FOCUS_BEHAVIOR_INHERITED
+var recorrido_actual := 0.0
+var inicio_recorrido := 0.0
+var luz_nivel: ShaderMaterial
+var destello: Tween
+var transicion_musica: Tween
 @onready var player = $Nina
 @onready var goal = $Michi
 @onready var hud: Control = $HUD/Interfaz
 @onready var pause_button: Button = $HUD/Interfaz/Pausa
 @onready var hearts: Array[Node] = $HUD/Interfaz/Vidas/Corazones.get_children()
 @onready var empty_heart: Texture2D = $HUD/Interfaz/Vidas/CorazonVacio.texture
+@onready var ambiente_audio: AudioStreamPlayer = $AmbienteAudio
+@onready var recorrido: ProgressBar = $HUD/Interfaz/Nivel/Recorrido
 
 
 func _ready() -> void:
 	hud.theme = TEMA_NIVEL.crear(color_panel, color_acento)
+	var soportes := SOPORTES.new()
+	var luz := Color.WHITE
+	if number >= 7:
+		luz = Color(0.93, 0.84, 0.91) if number == 8 else Color(0.88, 0.88, 0.97)
+	soportes.preparar($PisosYMuros, $Plataformas, luz)
+	add_child(soportes)
+	if sonido_salto:
+		player.salto_audio.stream = sonido_salto
 	for hazard in $Obstaculos.get_children():
 		hazard.body_entered.connect(_contact.bind(hazard))
 	goal.body_entered.connect(_found)
@@ -44,6 +62,13 @@ func _ready() -> void:
 		"vidas": Game.lives_to_clear(number), "maximo": Game.LIVES_PER_LEVEL
 	})
 	pause_button.pressed.connect(_pause)
+	inicio_recorrido = player.position.x
+	_preparar_presentacion()
+	var volumen := ambiente_audio.volume_db
+	ambiente_audio.volume_db = -40.0
+	ambiente_audio.play()
+	transicion_musica = ambiente_audio.create_tween()
+	transicion_musica.tween_property(ambiente_audio, "volume_db", volumen, 0.75)
 
 	var hint: Panel = hud.get_node("Controles")
 	if number == 1:
@@ -53,6 +78,36 @@ func _ready() -> void:
 		tween.tween_callback(hint.hide)
 	else:
 		hint.hide()
+
+
+func _preparar_presentacion() -> void:
+	luz_nivel = ShaderMaterial.new()
+	luz_nivel.shader = LUZ_NIVEL
+	luz_nivel.set_shader_parameter("luz", color_acento)
+	var ambiente_visual := CanvasLayer.new()
+	ambiente_visual.layer = 1
+	var filtro := ColorRect.new()
+	filtro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	filtro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	filtro.material = luz_nivel
+	ambiente_visual.add_child(filtro)
+	add_child(ambiente_visual)
+
+	var fondo_barra := StyleBoxFlat.new()
+	fondo_barra.bg_color = Color(0.12, 0.09, 0.16, 0.65)
+	fondo_barra.set_corner_radius_all(2)
+	var barra := fondo_barra.duplicate() as StyleBoxFlat
+	barra.bg_color = color_acento.lightened(0.16)
+	recorrido.add_theme_stylebox_override(&"background", fondo_barra)
+	recorrido.add_theme_stylebox_override(&"fill", barra)
+
+
+func _process(delta: float) -> void:
+	if state != State.PLAYING:
+		return
+	var avance := clampf(inverse_lerp(inicio_recorrido, goal.position.x, player.position.x), 0.0, 1.0)
+	recorrido_actual = maxf(recorrido_actual, avance)
+	recorrido.value = lerpf(recorrido.value, recorrido_actual, 1.0 - exp(-9.0 * delta))
 
 
 func _contact(body: Node2D, hazard: Area2D) -> void:
@@ -65,10 +120,17 @@ func _contact(body: Node2D, hazard: Area2D) -> void:
 	icon.pivot_offset = icon.size * 0.5
 	tween.tween_property(icon, "scale", Vector2(1.38, 1.38), 0.10)
 	tween.tween_property(icon, "scale", Vector2.ONE, 0.18)
-	player.hit(hazard.global_position.x)
+	var impacto_personalizado: bool = hazard.reproducir_impacto(body.global_position.x)
+	player.hit(hazard.global_position.x, not impacto_personalizado)
+	if destello:
+		destello.kill()
+	luz_nivel.set_shader_parameter("impacto", 0.48)
+	destello = create_tween()
+	destello.tween_property(luz_nivel, "shader_parameter/impacto", 0.0, 0.32)
 	_burst(player.position + Vector2(0, -42), 7)
 	if lives == 0:
 		state = State.DEFEAT
+		_apagar_ambiente()
 		player.finish(&"hurt")
 		_play_result(LOSE)
 		_result(false)
@@ -78,6 +140,8 @@ func _found(body: Node2D) -> void:
 	if body != player or state != State.PLAYING:
 		return
 	state = State.COMPLETE
+	recorrido.value = 1.0
+	_apagar_ambiente()
 	player.position = goal.position + Vector2(-20, 0)
 	player.sprite.flip_h = false
 	player.finish(HUGS[tipo_michi])
@@ -99,6 +163,13 @@ func _show_win() -> void:
 func _play_result(stream: AudioStreamWAV) -> void:
 	$ResultadoAudio.stream = stream
 	$ResultadoAudio.play()
+
+
+func _apagar_ambiente() -> void:
+	transicion_musica.kill()
+	var fade := ambiente_audio.create_tween()
+	fade.tween_property(ambiente_audio, "volume_db", -50.0, 0.35)
+	fade.tween_callback(ambiente_audio.stop)
 
 
 func _burst(origin: Vector2, icon: int) -> void:
@@ -148,7 +219,10 @@ func _pause() -> void:
 	resume.pressed.connect(_resume)
 	overlay.get_node("Tarjeta/Reiniciar").pressed.connect(_retry)
 	overlay.get_node("Tarjeta/Menu").pressed.connect(Game.go_to_menu)
+	var opciones: AcceptDialog = overlay.get_node("AudioOpciones")
+	overlay.get_node("Tarjeta/Volumen").pressed.connect(opciones.popup_centered)
 	_show_overlay()
+	_animar_panel()
 	get_tree().paused = true
 	resume.grab_focus()
 
@@ -175,6 +249,16 @@ func _show_overlay() -> void:
 	overlay.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED
 	overlay.theme = hud.theme
 	hud.add_child(overlay)
+
+
+func _animar_panel() -> void:
+	var tarjeta: Panel = overlay.get_node("Tarjeta")
+	tarjeta.pivot_offset = tarjeta.size * 0.5
+	tarjeta.scale = Vector2.ONE * 0.96
+	tarjeta.modulate.a = 0.0
+	var entrada := tarjeta.create_tween().set_parallel()
+	entrada.tween_property(tarjeta, "modulate:a", 1.0, 0.16)
+	entrada.tween_property(tarjeta, "scale", Vector2.ONE, 0.20).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 func _result(won: bool) -> void:
@@ -216,7 +300,9 @@ func _result(won: bool) -> void:
 		action.pressed.connect(_retry)
 
 	_show_overlay()
-	if not won:
+	if won:
+		_animar_panel()
+	else:
 		action.disabled = true
 		menu_button.disabled = true
 		var animation: AnimationPlayer = overlay.get_node("Animacion")

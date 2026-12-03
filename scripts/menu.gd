@@ -11,6 +11,7 @@ const TEMA_NIVEL := preload("res://scripts/tema_nivel.gd")
 var nivel_seleccionado := 0
 var paradas: Array[PARADA] = []
 var temas: Array[Theme] = []
+var transicion_vista: Tween
 @onready var titulo: Label = $Ficha/Titulo
 @onready var record: Label = $Ficha/Record
 @onready var meta: Label = $Ficha/Meta
@@ -20,6 +21,7 @@ var temas: Array[Theme] = []
 @onready var michi: AnimatedSprite2D = $Ficha/Vista/Michi
 @onready var jugar: Button = $Ficha/Jugar
 @onready var texto_jugar := jugar.text
+@onready var confirmar_reinicio: ConfirmationDialog = $ConfirmarReinicio
 
 
 func _ready() -> void:
@@ -40,6 +42,9 @@ func _ready() -> void:
 		"estrellas": Game.total(), "maximo": Game.LEVEL_COUNT * Game.LIVES_PER_LEVEL
 	})
 	$Salir.pressed.connect(get_tree().quit)
+	$Reiniciar.pressed.connect(_pedir_reinicio)
+	$Volumen.pressed.connect($AudioOpciones.popup_centered)
+	confirmar_reinicio.confirmed.connect(_reiniciar)
 	jugar.pressed.connect(_jugar)
 	_seleccionar(ultimo_disponible)
 	paradas[ultimo_disponible - 1].grab_focus()
@@ -66,6 +71,11 @@ func _seleccionar(nivel: int) -> void:
 	titulo.text = parada.nombre_nivel
 	fondo.texture = parada.paisaje
 	paisaje.texture = parada.paisaje
+	if transicion_vista:
+		transicion_vista.kill()
+	paisaje.modulate.a = 0.65
+	transicion_vista = create_tween()
+	transicion_vista.tween_property(paisaje, "modulate:a", 1.0, 0.22)
 	michi.sprite_frames = parada.michi
 	michi.play(&"wait")
 	var piso: AtlasTexture = $Ficha/Vista/Pavimento.texture
@@ -89,3 +99,15 @@ func _seleccionar(nivel: int) -> void:
 
 func _jugar() -> void:
 	Game.go_to_level(nivel_seleccionado)
+
+
+func _pedir_reinicio() -> void:
+	confirmar_reinicio.popup_centered()
+	confirmar_reinicio.get_cancel_button().grab_focus()
+
+
+func _reiniciar() -> void:
+	if Game.reset_progress() == OK:
+		Game.go_to_menu()
+	else:
+		$ErrorReinicio.popup_centered()

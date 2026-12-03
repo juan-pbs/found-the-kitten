@@ -1,5 +1,7 @@
 extends Area2D
 
+const EFECTO := preload("res://scripts/efecto_obstaculo.gd")
+
 const TERRAIN_LAYER := 1
 const HAZARD_LAYER := 4
 const PLATFORM_LAYER := 8
@@ -7,6 +9,7 @@ const PLATFORM_LAYER := 8
 @export var distance := 0.0
 @export var speed := 65.0
 @export var warning_time := 0.42
+@export var efecto_contacto: EFECTO.Tipo = EFECTO.Tipo.AGUA
 var start_x := 0.0
 var direction := 1
 var wait := 0.0
@@ -14,6 +17,7 @@ var sweep := RectangleShape2D.new()
 var sweep_query := PhysicsShapeQueryParameters2D.new()
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var hitbox: CollisionShape2D = $Golpe
+@onready var impacto_audio := get_node_or_null("ImpactoAudio") as AudioStreamPlayer2D
 
 
 func _ready() -> void:
@@ -47,6 +51,15 @@ func _physics_process(delta: float) -> void:
 		force_update_transform()
 	if is_equal_approx(position.x, target):
 		_turn()
+
+
+func reproducir_impacto(x_jugadora: float) -> bool:
+	if impacto_audio == null:
+		return false
+	impacto_audio.play()
+	var punto := Vector2(x_jugadora, hitbox.global_position.y)
+	EFECTO.emitir(get_parent(), punto, efecto_contacto)
+	return true
 
 
 func _patrol_speed() -> float:

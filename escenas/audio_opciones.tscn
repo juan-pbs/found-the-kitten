@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/audio_opciones.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/ui/tema-barrio.tres" id="tema"]
+[ext_resource type="AudioStream" path="res://assets/audio/miau.wav" id="miau"]
+
+[node name="AudioOpciones" type="AcceptDialog"]
+title = "Volumen"
+size = Vector2i(310, 185)
+min_size = Vector2i(310, 185)
+visible = false
+exclusive = true
+unresizable = true
+ok_button_text = "Listo"
+theme = ExtResource("tema")
+script = ExtResource("script")
+
+[node name="Controles" type="VBoxContainer" parent="."]
+theme_override_constants/separation = 8
+
+[node name="EtiquetaMusica" type="HBoxContainer" parent="Controles"]
+
+[node name="Nombre" type="Label" parent="Controles/EtiquetaMusica"]
+size_flags_horizontal = 3
+text = "Música"
+
+[node name="ValorMusica" type="Label" parent="Controles/EtiquetaMusica"]
+unique_name_in_owner = true
+text = "85%"
+theme_type_variation = &"Detalle"
+
+[node name="Musica" type="HSlider" parent="Controles"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+step = 5.0
+accessibility_name = "Volumen de la música"
+
+[node name="EtiquetaEfectos" type="HBoxContainer" parent="Controles"]
+
+[node name="Nombre" type="Label" parent="Controles/EtiquetaEfectos"]
+size_flags_horizontal = 3
+text = "Efectos"
+
+[node name="ValorEfectos" type="Label" parent="Controles/EtiquetaEfectos"]
+unique_name_in_owner = true
+text = "90%"
+theme_type_variation = &"Detalle"
+
+[node name="Efectos" type="HSlider" parent="Controles"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+step = 5.0
+accessibility_name = "Volumen de los efectos"
+
+[node name="Espera" type="Timer" parent="."]
+wait_time = 0.22
+one_shot = true
+
+[node name="Muestra" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("miau")
+volume_db = -7.0
+bus = &"Efectos"

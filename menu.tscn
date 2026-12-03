@@ -20,6 +20,8 @@
 [ext_resource type="Texture2D" path="res://assets/backgrounds/jardin.png" id="jardin"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/avenida.png" id="avenida"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/ultimo-tejado.png" id="ultimo-tejado"]
+[ext_resource type="PackedScene" path="res://escenas/audio_opciones.tscn" id="audio"]
+[ext_resource type="AudioStream" path="res://assets/audio/musica/mapa.ogg" id="musica"]
 
 [sub_resource type="FontVariation" id="LetraTitulo"]
 base_font = ExtResource("letra")
@@ -607,7 +609,7 @@ visible = false
 layout_mode = 0
 offset_left = 17.0
 offset_top = 315.0
-offset_right = 538.0
+offset_right = 328.0
 offset_bottom = 349.0
 mouse_filter = 2
 
@@ -615,13 +617,31 @@ mouse_filter = 2
 layout_mode = 0
 offset_left = 12.0
 offset_top = 3.0
-offset_right = 341.0
+offset_right = 300.0
 offset_bottom = 31.0
 mouse_filter = 2
 theme_override_font_sizes/font_size = 12
-text = "Flechas para elegir   ·   Enter para jugar"
+text = "Flechas: elegir   ·   Enter: jugar"
 vertical_alignment = 1
 theme_type_variation = &"Detalle"
+
+[node name="Volumen" type="Button" parent="."]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 315.0
+offset_right = 403.0
+offset_bottom = 349.0
+text = "Volumen"
+
+[node name="Reiniciar" type="Button" parent="."]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 315.0
+offset_right = 538.0
+offset_bottom = 349.0
+focus_neighbor_right = NodePath("../Salir")
+focus_neighbor_top = NodePath("../Mapa/Niveles/Nivel5")
+text = "Reiniciar niveles"
 
 [node name="Salir" type="Button" parent="."]
 layout_mode = 0
@@ -630,5 +650,32 @@ offset_top = 315.0
 offset_right = 623.0
 offset_bottom = 349.0
 text = "Salir"
-focus_neighbor_left = NodePath("../Mapa/Niveles/Nivel8")
+focus_neighbor_left = NodePath("../Reiniciar")
 focus_neighbor_top = NodePath("../Mapa/Niveles/Nivel5")
+
+[node name="ConfirmarReinicio" type="ConfirmationDialog" parent="."]
+title = "Reiniciar niveles"
+initial_position = 2
+size = Vector2i(320, 110)
+exclusive = true
+ok_button_text = "Reiniciar"
+dialog_text = "Se borrarán las estrellas y se volverán a bloquear los niveles del 2 al 8."
+dialog_autowrap = true
+cancel_button_text = "Cancelar"
+
+[node name="ErrorReinicio" type="AcceptDialog" parent="."]
+title = "No se pudo reiniciar"
+initial_position = 2
+size = Vector2i(320, 100)
+exclusive = true
+ok_button_text = "Aceptar"
+dialog_text = "No se pudo borrar el archivo de progreso."
+
+[node name="AudioOpciones" parent="." instance=ExtResource("audio")]
+
+[node name="Musica" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("musica")
+volume_db = -7.0
+autoplay = true
+bus = &"Musica"
+dialog_autowrap = true

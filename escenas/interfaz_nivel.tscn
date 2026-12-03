@@ -39,7 +39,7 @@ offset_top = 10.0
 offset_right = 46.0
 offset_bottom = 28.0
 theme_override_font_sizes/font_size = 13
-text = "Michi"
+text = "Vidas"
 
 [node name="Corazones" type="Control" parent="Vidas" unique_id=1078853326]
 anchors_preset = 0
@@ -130,7 +130,7 @@ layout_mode = 0
 offset_left = -104.0
 offset_top = 12.0
 offset_right = 104.0
-offset_bottom = 55.0
+offset_bottom = 57.0
 mouse_filter = 2
 anchor_left = 0.5
 anchor_right = 0.5
@@ -158,6 +158,18 @@ text = "Meta: {vidas}/{maximo} vidas"
 horizontal_alignment = 1
 vertical_alignment = 1
 theme_type_variation = &"Detalle"
+
+[node name="Recorrido" type="ProgressBar" parent="Nivel"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 37.0
+offset_right = 196.0
+offset_bottom = 40.0
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+show_percentage = false
+accessibility_name = "Avance hacia el michi"
 
 [node name="Pausa" type="Button" parent="." unique_id=462731142]
 custom_minimum_size = Vector2(41, 40)
@@ -189,5 +201,5 @@ offset_top = 6.0
 offset_right = 10.0
 offset_bottom = 6.0
 theme_override_font_sizes/font_size = 12
-text = "A/D  Moverse     W  Saltar\nSube a las terrazas"
+text = "A/D o flechas para moverte\nW, ↑ o Espacio para saltar"
 theme_type_variation = &"Detalle"

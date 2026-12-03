@@ -1,6 +1,14 @@
 # Found the Kitten
 
-Plataformas lateral en el que una niña recorre ocho niveles para rescatar a los michis. Abre `project.godot` con Godot 4.3 o posterior y pulsa **F6** desde una escena de nivel para probarla, o **F5** para jugar desde el menú.
+Plataformas lateral en el que una niña recorre ocho niveles para rescatar a los michis. Abre `project.godot` con Godot 4.7.2 y pulsa **F6** desde una escena de nivel para probarla, o **F5** para jugar desde el menú.
+
+## Jugar en Windows
+
+Descarga [Found-the-Kitten.exe](https://github.com/juan-pbs/found-the-kitten/raw/refs/heads/main/dist/Found-the-Kitten.exe) y ábrelo en Windows de 64 bits. El ejecutable lleva los datos del juego integrados. Si clonas el repositorio, Git LFS descarga el archivo completo.
+
+Cada barrio tiene un tema musical propio y una barra de avance en la interfaz. El botón **Volumen** del menú y de la pausa permite ajustar por separado la música y los efectos.
+
+Para volver a compilar, instala las plantillas de exportación de Godot 4.7.2 y exporta el preajuste **Windows Desktop** en modo *Release*.
 
 | Acción | Tecla |
 | --- | --- |
